@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="titlu.contact">Contact – Satul Sămășcani</title>
+  <meta name="description" content="Formular de contact și propuneri pentru satul Sămășcani, cu datele administratorului site-ului." data-i18n-content="desc.contact">
+  <link rel="icon" href="poze/sigla.svg" type="image/svg+xml">
+
+  <!-- Fonturi Google (cu litere chirilice pentru rusă); fără internet se folosesc fonturile de rezervă din style.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&amp;family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Scripturile se execută în această ordine (defer = după încărcarea paginii):
+       1. traduceri.js – textele în RO/RU/EN și schimbarea limbii
+       2. cont.js      – crearea contului, autentificarea, ieșirea
+       3. script.js    – meniul, filtrele, ferestrele, formularul de contact -->
+  <script src="traduceri.js" defer></script>
+  <script src="cont.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Link ascuns pentru cei care navighează cu tastatura -->
+  <a class="sari-la-continut" href="#continut" data-i18n="com.sari">Sari la conținut</a>
+
+  <!-- ===== BARA DE SUS: alegerea limbii (traduceri.js) și contul (cont.js) ===== -->
+  <div class="bara-sus" role="region" aria-label="Limbă și cont" data-i18n-aria-label="com.bara">
+    <div class="bara-sus-interior limita">
+      <div class="limbi" role="group" aria-label="Alege limba" data-i18n-aria-label="com.limba">
+        <button class="limba" type="button" data-limba="ro" lang="ro" aria-label="Română" aria-pressed="true">RO</button>
+        <button class="limba" type="button" data-limba="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+        <button class="limba" type="button" data-limba="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+      <!-- Conținutul de aici este redesenat de cont.js: „Intră în cont” sau numele utilizatorului + „Ieșire” -->
+      <div class="bara-cont" id="bara-cont">
+        <a href="cont.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> <span data-i18n="com.cont.intra">Intră în cont</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ANTET: sigla și meniul de navigare (identic pe toate paginile) ===== -->
+  <header class="antet">
+    <div class="antet-interior limita">
+      <a class="sigla" href="index.html">
+        <img src="poze/sigla.svg" alt="" width="36" height="36">
+        <span data-i18n="com.sigla">Sămășcani</span>
+      </a>
+
+      <!-- Butonul hamburger: vizibil doar pe ecrane mici, pornit din script.js -->
+      <button class="buton-meniu" type="button" aria-expanded="false" aria-controls="meniu-principal" aria-label="Deschide meniul" data-i18n-aria-label="com.meniu.deschide">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span class="buton-meniu-text" data-i18n="com.meniu">Meniu</span>
+      </button>
+
+      <!-- Pagina curentă este marcată cu aria-current="page" (starea activă din CSS) -->
+      <nav class="meniu" id="meniu-principal" aria-label="Meniul principal" data-i18n-aria-label="com.meniu.aria">
+        <ul>
+          <li><a href="index.html" data-i18n="nav.index">Acasă</a></li>
+          <li><a href="despre-sat.html" data-i18n="nav.despre-sat">Despre sat</a></li>
+          <li><a href="locuri.html" data-i18n="nav.locuri">Locuri și tradiții</a></li>
+          <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
+          <li><a href="despre-site.html" data-i18n="nav.despre-site">Despre site</a></li>
+          <li><a href="contact.html" aria-current="page" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="broderie" aria-hidden="true"></div>
+  </header>
+
+  <main id="continut">
+
+    <!-- ===== Titlul paginii (h1) ===== -->
+    <section class="titlu-pagina" aria-labelledby="titlu-principal">
+      <div class="limita">
+        <h1 id="titlu-principal" data-i18n="nav.contact">Contact</h1>
+        <p data-i18n="ct.intro">Ai o propunere pentru sat, o întrebare sau ai găsit o greșeală pe site? Scrie mai jos sau ia legătura direct cu administratorul.</p>
+      </div>
+    </section>
+
+    <div class="pagina limita">
+      <div class="pagina-principal">
+
+        <!-- ===== FORMULAR: validat în script.js (secțiunea 8).
+             novalidate oprește mesajele implicite ale browserului, ca să apară cele scrise de noi.
+             Fiecare câmp are sub el un <span class="eroare"> pentru mesajul de eroare. ===== -->
+        <section id="formular" aria-labelledby="titlu-formular">
+          <h2 id="titlu-formular" data-i18n="ct.h">Trimite o propunere sau o întrebare</h2>
+          <p class="text-ingust" data-i18n="ct.p">Toate câmpurile sunt obligatorii. Mesajul ajunge la administratorul site-ului, la adresa <a href="mailto:catalinchirila280@gmail.com">catalinchirila280@gmail.com</a>.</p>
+          <!-- Apare doar când utilizatorul este autentificat (cont.js) -->
+          <p class="text-slab" id="nota-autocompletare" data-i18n="ct.autocompletat" hidden>Ești autentificat, așa că numele și e-mailul sunt completate din contul tău.</p>
+
+          <!-- Mesajul de confirmare: ascuns până când formularul este completat corect -->
+          <div class="confirmare" id="confirmare" role="status" tabindex="-1" hidden>
+            <h3 id="confirmare-titlu"></h3>
+            <p data-i18n="ct.conf.p1">Datele sunt completate corect și mesajul este pregătit. Site-ul nu are server propriu, de aceea mesajul pleacă din aplicația ta de e-mail:</p>
+            <p><a class="buton" id="confirmare-link" href="mailto:catalinchirila280@gmail.com" data-i18n="ct.conf.btn">Deschide e-mailul și trimite mesajul</a></p>
+            <p data-i18n="ct.conf.p2">Dacă preferi, sună la <strong>+373 684 44 514</strong>.</p>
+          </div>
+
+          <form class="formular" id="formular-contact" novalidate>
+            <div class="camp">
+              <label for="nume" data-i18n="ct.nume">Nume și prenume</label>
+              <input type="text" id="nume" name="nume" autocomplete="name" required aria-describedby="eroare-nume">
+              <span class="eroare" id="eroare-nume" aria-live="polite"></span>
+            </div>
+
+            <div class="camp">
+              <label for="email" data-i18n="ct.email">E-mail</label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="eroare-email">
+              <span class="eroare" id="eroare-email" aria-live="polite"></span>
+            </div>
+
+            <div class="camp">
+              <label for="telefon" data-i18n="ct.telefon">Telefon</label>
+              <input type="tel" id="telefon" name="telefon" autocomplete="tel" placeholder="+373 600 00 000" required aria-describedby="eroare-telefon">
+              <span class="eroare" id="eroare-telefon" aria-live="polite"></span>
+            </div>
+
+            <div class="camp">
+              <label for="subiect" data-i18n="ct.subiect">Subiect</label>
+              <select id="subiect" name="subiect" required aria-describedby="eroare-subiect">
+                <option value="" data-i18n="ct.subiect.alege">Alege un subiect</option>
+                <option data-i18n="ct.subiect.1">Propunere pentru sat</option>
+                <option data-i18n="ct.subiect.2">Întrebare despre sat</option>
+                <option data-i18n="ct.subiect.3">Greșeală pe site</option>
+                <option data-i18n="ct.subiect.4">Alt subiect</option>
+              </select>
+              <span class="eroare" id="eroare-subiect" aria-live="polite"></span>
+            </div>
+
+            <!-- .camp-lat: câmpul ocupă ambele coloane ale grilei -->
+            <div class="camp camp-lat">
+              <label for="mesaj"><span data-i18n="ct.mesaj">Mesaj</span> <span class="contor" id="contor-mesaj">0 / 500</span></label>
+              <textarea id="mesaj" name="mesaj" maxlength="500" required aria-describedby="eroare-mesaj"></textarea>
+              <span class="eroare" id="eroare-mesaj" aria-live="polite"></span>
+            </div>
+
+            <div class="camp-lat">
+              <button class="buton" type="submit" data-i18n="ct.trimite">Trimite mesajul</button>
+            </div>
+          </form>
+        </section>
+
+      </div>
+
+      <!-- ===== ASIDE: informații utile, afișate lângă conținutul principal ===== -->
+      <aside class="pagina-lateral" aria-label="Informații utile" data-i18n-aria-label="lat.aria">
+        <section class="caseta" aria-labelledby="lateral-primarie">
+          <h2 id="lateral-primarie" data-i18n="lat.primarie">Primăria Sămășcani</h2>
+          <ul class="lista-contact">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span data-i18n="lat.adresa">s. Sămășcani, r-nul Șoldănești, MD-7233</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> <a href="tel:+37327242236">+373 272 42 236</a></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> <a href="mailto:primaria.samascani@mail.ru">primaria.samascani@mail.ru</a></li>
+          </ul>
+        </section>
+
+        <section class="caseta" aria-labelledby="lateral-admin">
+          <h2 id="lateral-admin" data-i18n="sub.admin">Administratorul site-ului</h2>
+          <p>Chirila Catalin</p>
+          <ul class="lista-contact">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> <a href="mailto:catalinchirila280@gmail.com">catalinchirila280@gmail.com</a></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> <a href="tel:+37368444514">+373 684 44 514</a></li>
+          </ul>
+          <p class="text-slab" data-i18n="lat.greseala">Ai găsit o greșeală sau ai o propunere? <a href="contact.html">Scrie un mesaj</a>.</p>
+        </section>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- ===== SUBSOL: date despre sat, linkuri și contactul administratorului ===== -->
+  <footer class="subsol">
+    <div class="broderie" aria-hidden="true"></div>
+    <div class="subsol-interior limita">
+      <section aria-labelledby="subsol-sat">
+        <h2 id="subsol-sat" data-i18n="sub.sat">Satul Sămășcani</h2>
+        <p data-i18n="sub.adresa">Raionul Șoldănești, Republica Moldova, MD-7233</p>
+        <p data-i18n="sub.descriere">Site de prezentare a satului: istoric, locuri, tradiții, fotografii și contacte utile.</p>
+      </section>
+
+      <nav aria-labelledby="subsol-pagini">
+        <h2 id="subsol-pagini" data-i18n="sub.pagini">Pagini</h2>
+        <ul>
+          <li><a href="index.html" data-i18n="nav.index">Acasă</a></li>
+          <li><a href="despre-sat.html" data-i18n="nav.despre-sat">Despre sat</a></li>
+          <li><a href="locuri.html" data-i18n="nav.locuri">Locuri și tradiții</a></li>
+          <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
+          <li><a href="despre-site.html" data-i18n="nav.despre-site">Despre site</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="cont.html" data-i18n="nav.cont">Contul meu</a></li>
+        </ul>
+      </nav>
+
+      <section aria-labelledby="subsol-contact">
+        <h2 id="subsol-contact" data-i18n="sub.admin">Administratorul site-ului</h2>
+        <address>
+          <ul class="lista-contact">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> <a href="mailto:catalinchirila280@gmail.com">catalinchirila280@gmail.com</a></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> <a href="tel:+37368444514">+373 684 44 514</a></li>
+          </ul>
+        </address>
+      </section>
+    </div>
+    <p class="subsol-drepturi limita" data-i18n="sub.drepturi">&copy; 2026 Chirila Catalin. Site realizat ca proiect școlar.</p>
+  </footer>
+
+  <!-- Butonul „Înapoi sus”: linkul #top duce la începutul paginii, script.js îl arată după derulare -->
+  <a class="inapoi-sus" href="#top" aria-label="Înapoi sus" data-i18n-aria-label="com.sus">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
+</body>
+</html>
