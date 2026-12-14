@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="24" viewBox="0 0 48 24">
-  <!-- Motiv de broderie (romburi), repetat pe orizontală în antet și subsol -->
-  <rect width="48" height="24" fill="#ffffff"/>
-  <path d="M12 2 22 12 12 22 2 12Z" fill="#b3261e"/>
-  <path d="M12 8 16 12 12 16 8 12Z" fill="#ffffff"/>
-  <path d="M36 6 42 12 36 18 30 12Z" fill="#1c2522"/>
-  <path d="M24 0 27 3 24 6 21 3Z M24 18 27 21 24 24 21 21Z" fill="#0f6b5e"/>
-  <path d="M0 0 3 3 0 6Z M0 18 3 21 0 24Z M48 0 45 3 48 6Z M48 18 45 21 48 24Z" fill="#0f6b5e"/>
-</svg>
