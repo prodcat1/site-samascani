@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="titlu.locuri">Locuri și tradiții – Satul Sămășcani</title>
+  <meta name="description" content="Primăria, gimnaziul, grădinița, izvorul și calendarul sărbătorilor din satul Sămășcani." data-i18n-content="desc.locuri">
+  <link rel="icon" href="poze/sigla.svg" type="image/svg+xml">
+
+  <!-- Fonturi Google (cu litere chirilice pentru rusă); fără internet se folosesc fonturile de rezervă din style.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&amp;family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Scripturile se execută în această ordine (defer = după încărcarea paginii):
+       1. traduceri.js – textele în RO/RU/EN și schimbarea limbii
+       2. cont.js      – crearea contului, autentificarea, ieșirea
+       3. script.js    – meniul, filtrele, ferestrele, formularul de contact -->
+  <script src="traduceri.js" defer></script>
+  <script src="cont.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Link ascuns pentru cei care navighează cu tastatura -->
+  <a class="sari-la-continut" href="#continut" data-i18n="com.sari">Sari la conținut</a>
+
+  <!-- ===== BARA DE SUS: alegerea limbii (traduceri.js) și contul (cont.js) ===== -->
+  <div class="bara-sus" role="region" aria-label="Limbă și cont" data-i18n-aria-label="com.bara">
+    <div class="bara-sus-interior limita">
+      <div class="limbi" role="group" aria-label="Alege limba" data-i18n-aria-label="com.limba">
+        <button class="limba" type="button" data-limba="ro" lang="ro" aria-label="Română" aria-pressed="true">RO</button>
+        <button class="limba" type="button" data-limba="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+        <button class="limba" type="button" data-limba="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+      <!-- Conținutul de aici este redesenat de cont.js: „Intră în cont” sau numele utilizatorului + „Ieșire” -->
+      <div class="bara-cont" id="bara-cont">
+        <a href="cont.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> <span data-i18n="com.cont.intra">Intră în cont</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ANTET: sigla și meniul de navigare (identic pe toate paginile) ===== -->
+  <header class="antet">
+    <div class="antet-interior limita">
+      <a class="sigla" href="index.html">
+        <img src="poze/sigla.svg" alt="" width="36" height="36">
+        <span data-i18n="com.sigla">Sămășcani</span>
+      </a>
+
+      <!-- Butonul hamburger: vizibil doar pe ecrane mici, pornit din script.js -->
+      <button class="buton-meniu" type="button" aria-expanded="false" aria-controls="meniu-principal" aria-label="Deschide meniul" data-i18n-aria-label="com.meniu.deschide">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span class="buton-meniu-text" data-i18n="com.meniu">Meniu</span>
+      </button>
+
+      <!-- Pagina curentă este marcată cu aria-current="page" (starea activă din CSS) -->
+      <nav class="meniu" id="meniu-principal" aria-label="Meniul principal" data-i18n-aria-label="com.meniu.aria">
+        <ul>
+          <li><a href="index.html" data-i18n="nav.index">Acasă</a></li>
+          <li><a href="despre-sat.html" data-i18n="nav.despre-sat">Despre sat</a></li>
+          <li><a href="locuri.html" aria-current="page" data-i18n="nav.locuri">Locuri și tradiții</a></li>
+          <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
+          <li><a href="despre-site.html" data-i18n="nav.despre-site">Despre site</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="broderie" aria-hidden="true"></div>
+  </header>
+
+  <main id="continut">
+
+    <!-- ===== Titlul paginii (h1) ===== -->
+    <section class="titlu-pagina" aria-labelledby="titlu-principal">
+      <div class="limita">
+        <h1 id="titlu-principal" data-i18n="nav.locuri">Locuri și tradiții</h1>
+        <p data-i18n="lc.intro">Instituțiile satului, locurile de văzut și sărbătorile care adună comunitatea de-a lungul anului.</p>
+      </div>
+    </section>
+
+    <div class="pagina limita">
+      <div class="pagina-principal">
+
+        <!-- ===== LOCURI: carduri filtrate pe categorii din script.js (secțiunea 3) ===== -->
+        <section id="locuri" aria-labelledby="titlu-locuri">
+          <h2 id="titlu-locuri" data-i18n="lc.locuri.h">Locuri din sat</h2>
+
+          <!-- Butoanele de filtrare: data-tinta = id-ul listei, data-filtru = categoria -->
+          <div class="filtre" role="group" aria-label="Filtrează locurile după categorie" data-i18n-aria-label="lc.filtre.aria" data-tinta="lista-locuri" data-rezultat="rezultat-locuri">
+            <button class="filtru" type="button" data-filtru="toate" aria-pressed="true" data-i18n="filtru.toate">Toate</button>
+            <button class="filtru" type="button" data-filtru="institutii" aria-pressed="false" data-i18n="filtru.institutii">Instituții</button>
+            <button class="filtru" type="button" data-filtru="educatie" aria-pressed="false" data-i18n="filtru.educatie">Educație</button>
+            <button class="filtru" type="button" data-filtru="natura" aria-pressed="false" data-i18n="filtru.natura">Natură</button>
+            <button class="filtru" type="button" data-filtru="traditii" aria-pressed="false" data-i18n="filtru.traditii">Tradiții</button>
+          </div>
+          <p class="text-slab" id="rezultat-locuri" aria-live="polite"></p>
+
+          <!-- Lista de carduri (CSS Grid). Fiecare <article> are data-categorie
+               și un bloc ascuns .loc-detalii, afișat în fereastra modală. -->
+          <div class="locuri" id="lista-locuri">
+            <article class="loc" data-categorie="institutii">
+			<img class="loc-imagine" src="poze/primaria.jpg" width="1600" height="1068" loading="lazy" alt="Administrează localitatea și ține legătura cu cetățenii." data-i18n-alt="lc.primaria.alt">
+          
+              <div class="loc-text">
+                <span class="loc-categorie" data-i18n="filtru.institutii">Instituții</span>
+                <h3 data-i18n="lc.primaria.h">Primăria Sămășcani</h3>
+                <p data-i18n="lc.primaria.p">Administrează localitatea și ține legătura cu cetățenii.</p>
+              </div>
+              <button class="buton buton-contur buton-detalii" type="button" data-i18n="lc.detalii.btn">Vezi detalii</button>
+              <div class="loc-detalii" hidden>
+                <p data-i18n="lc.primaria.d1">Primăria satului Sămășcani asigură administrarea localității. Satul formează o comună de sine stătătoare, cu un consiliu local de 9 consilieri, ales în noiembrie 2023.</p>
+                <p data-i18n="lc.primaria.d2">Primar, ales în 2023: Roman Parabina. Stema și drapelul satului au fost aprobate tot în 2023.</p>
+                <ul class="lista-contact">
+                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> <a href="tel:+37327242236">+373 272 42 236</a></li>
+                  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> <a href="mailto:primaria.samascani@mail.ru">primaria.samascani@mail.ru</a></li>
+                </ul>
+              </div>
+            </article>
+            <article class="loc" data-categorie="educatie">
+			<img class="loc-imagine" src="poze/gimnaziu.jpg" width="1600" height="1068" loading="lazy" alt="Instituția în care își fac studiile copiii din localitate." data-i18n-alt="lc.gimnaziu.alt">
+              
+              <div class="loc-text">
+                <span class="loc-categorie" data-i18n="filtru.educatie">Educație</span>
+                <h3 data-i18n="lc.gimnaziu.h">Gimnaziul Sămășcani</h3>
+                <p data-i18n="lc.gimnaziu.p">Instituția în care își fac studiile copiii din localitate.</p>
+              </div>
+              <button class="buton buton-contur buton-detalii" type="button" data-i18n="lc.detalii.btn">Vezi detalii</button>
+              <div class="loc-detalii" hidden>
+                <p data-i18n="lc.gimnaziu.d1">În sat funcționează Gimnaziul Sămășcani. Aici învață copiii din localitate, în clasele primare și gimnaziale.</p>
+                <p data-i18n="lc.gimnaziu.d2">Anul școlar începe la 1 septembrie, cu sărbătoarea Primului sunet, și se încheie la sfârșitul lunii mai, cu Ultimul sunet.</p>
+              </div>
+            </article>
+            <article class="loc" data-categorie="educatie">
+              <img class="loc-imagine" src="poze/gradinita.jpg" width="1600" height="1068" loading="lazy" alt="Locul unde cei mici din sat se joacă și învață împreună." data-i18n-alt="lc.gradinita.alt">
+              <div class="loc-text">
+                <span class="loc-categorie" data-i18n="filtru.educatie">Educație</span>
+                <h3 data-i18n="lc.gradinita.h">Grădinița „Ghiocel”</h3>
+                <p data-i18n="lc.gradinita.p">Locul unde cei mici din sat se joacă și învață împreună.</p>
+              </div>
+              <button class="buton buton-contur buton-detalii" type="button" data-i18n="lc.detalii.btn">Vezi detalii</button>
+              <div class="loc-detalii" hidden>
+                <p data-i18n="lc.gradinita.d1">Cei mici sunt așteptați la Grădinița de copii „Ghiocel” din Sămășcani.</p>
+                <p data-i18n="lc.gradinita.d2">Pentru înscriere și program, părinții se pot adresa primăriei, la telefon <a href="tel:+37327242236">+373 272 42 236</a>.</p>
+              </div>
+            </article>
+            <article class="loc" data-categorie="natura">
+              <img class="loc-imagine" src="poze/sat4.jpg" width="1600" height="1068" loading="lazy" alt="Izvorul din Sămășcani, cu zidul de piatră vopsit în verde" data-i18n-alt="lc.izvor.alt">
+              <div class="loc-text">
+                <span class="loc-categorie" data-i18n="filtru.natura">Natură</span>
+                <h3 data-i18n="lc.izvor.h">Izvorul din sat</h3>
+                <p data-i18n="lc.izvor.p">Monument al naturii, aflat în valea satului.</p>
+              </div>
+              <button class="buton buton-contur buton-detalii" type="button" data-i18n="lc.detalii.btn">Vezi detalii</button>
+              <div class="loc-detalii" hidden>
+                <p data-i18n="lc.izvor.d1">Izvorul din satul Sămășcani se află în vale și este arie naturală protejată de stat: monument al naturii hidrologic, potrivit Legii nr. 1538 din 25 februarie 1998.</p>
+                <p data-i18n="lc.izvor.d2">Apa iese printr-un zid de piatră vopsit în verde, pe care scrie „Monumente ale naturii”.</p>
+              </div>
+            </article>
+            <article class="loc" data-categorie="natura">
+              <img class="loc-imagine" src="poze/sat3.jpg" width="1440" height="810" loading="lazy" alt="Vedere de sus asupra satului Sămășcani și a dealurilor din jur" data-i18n-alt="lc.vatra.alt">
+              <div class="loc-text">
+                <span class="loc-categorie" data-i18n="filtru.natura">Natură</span>
+                <h3 data-i18n="lc.vatra.h">Vatra satului și dealurile</h3>
+                <p data-i18n="lc.vatra.p">Case printre livezi, drumuri șerpuite și păduri pe culmi.</p>
+              </div>
+              <button class="buton buton-contur buton-detalii" type="button" data-i18n="lc.detalii.btn">Vezi detalii</button>
+              <div class="loc-detalii" hidden>
+                <p data-i18n="lc.vatra.d1">Văzut de sus, satul se întinde de-a lungul drumului principal, cu case ascunse printre livezi și grădini. În jur sunt ogoare, iar pe dealuri se văd păduri.</p>
+                <p data-i18n="lc.vatra.d2">Vatra satului se află la aproximativ 202 m altitudine.</p>
+              </div>
+            </article>
+            <article class="loc" data-categorie="traditii">
+              <img class="loc-imagine" src="poze/sat1.jpg" width="700" height="464" loading="lazy" alt="Femei și copii în port popular, la o sărbătoare în curtea bisericii" data-i18n-alt="lc.biserica.alt">
+              <div class="loc-text">
+                <span class="loc-categorie" data-i18n="filtru.traditii">Tradiții</span>
+                <h3 data-i18n="lc.biserica.h">Sărbătorile din curtea bisericii</h3>
+                <p data-i18n="lc.biserica.p">Port popular, cântece și colaci, la zilele mari ale satului.</p>
+              </div>
+              <button class="buton buton-contur buton-detalii" type="button" data-i18n="lc.detalii.btn">Vezi detalii</button>
+              <div class="loc-detalii" hidden>
+                <p data-i18n="lc.biserica.d1">La sărbătorile mari, comunitatea se adună în curtea bisericii. Femeile și copiii vin în port popular, cu ii cusute, catrințe și broboade albe, și cântă împreună.</p>
+                <p data-i18n="lc.biserica.d2">Datele sărbătorilor sunt în <a href="#calendar">calendarul satului</a>, mai jos pe această pagină.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===== CALENDAR: script.js (secțiunea 4) evidențiază evenimentul care urmează.
+             Evenimentele cu dată fixă au data-luna și data-zi. ===== -->
+        <section id="calendar" aria-labelledby="titlu-calendar">
+          <h2 id="titlu-calendar" data-i18n="lc.cal.h">Calendarul satului</h2>
+          <p class="text-ingust" data-i18n="lc.cal.p">Sărbători și obiceiuri ținute în sat, ca în toată Moldova. Evenimentul cel mai apropiat de data de azi este evidențiat automat.</p>
+          <ul class="evenimente">
+            <li class="eveniment" data-luna="3" data-zi="1">
+              <div class="eveniment-data"><span data-i18n="lc.ev.martisor.d">1 martie</span></div>
+              <div>
+                <h3 data-i18n="lc.ev.martisor.h">Mărțișorul</h3>
+                <p data-i18n="lc.ev.martisor.p">Începutul primăverii: copiii și adulții își dăruiesc mărțișoare alb-roșii.</p>
+              </div>
+            </li>
+            <li class="eveniment">
+              <div class="eveniment-data"><span data-i18n="lc.ev.paste.d">Primăvara, dată variabilă</span></div>
+              <div>
+                <h3 data-i18n="lc.ev.paste.h">Paștele și Paștele Blajinilor</h3>
+                <p data-i18n="lc.ev.paste.p">Slujba de Înviere, ouă roșii și cozonac, iar după o săptămână pomenirea celor plecați dintre noi.</p>
+              </div>
+            </li>
+            <li class="eveniment" data-luna="5" data-zi="31">
+              <div class="eveniment-data"><span data-i18n="lc.ev.ultimul.d">31 mai</span></div>
+              <div>
+                <h3 data-i18n="lc.ev.ultimul.h">Ultimul sunet</h3>
+                <p data-i18n="lc.ev.ultimul.p">Sfârșitul anului școlar la Gimnaziul Sămășcani.</p>
+              </div>
+            </li>
+            <li class="eveniment" data-luna="8" data-zi="27">
+              <div class="eveniment-data"><span data-i18n="lc.ev.independenta.d">27 august</span></div>
+              <div>
+                <h3 data-i18n="lc.ev.independenta.h">Ziua Independenței</h3>
+                <p data-i18n="lc.ev.independenta.p">Sărbătoarea națională a Republicii Moldova.</p>
+              </div>
+            </li>
+            <li class="eveniment" data-luna="8" data-zi="31">
+              <div class="eveniment-data"><span data-i18n="lc.ev.limba.d">31 august</span></div>
+              <div>
+                <h3 data-i18n="lc.ev.limba.h">Limba noastră</h3>
+                <p data-i18n="lc.ev.limba.p">Sărbătoarea limbii române, cu poezii și cântece.</p>
+              </div>
+            </li>
+            <li class="eveniment" data-luna="9" data-zi="1">
+              <div class="eveniment-data"><span data-i18n="lc.ev.primul.d">1 septembrie</span></div>
+              <div>
+                <h3 data-i18n="lc.ev.primul.h">Primul sunet</h3>
+                <p data-i18n="lc.ev.primul.p">Începutul anului școlar: elevii vin la gimnaziu cu flori.</p>
+              </div>
+            </li>
+            <li class="eveniment">
+              <div class="eveniment-data"><span data-i18n="lc.ev.hram.d">O dată pe an</span></div>
+              <div>
+                <h3 data-i18n="lc.ev.hram.h">Hramul satului</h3>
+                <p data-i18n="lc.ev.hram.p">Sărbătoarea întregii comunități, cu oaspeți, muzică și horă. Data o anunță primăria.</p>
+              </div>
+            </li>
+            <li class="eveniment" data-luna="12" data-zi="25">
+              <div class="eveniment-data"><span data-i18n="lc.ev.iarna.d">25 decembrie – 14 ianuarie</span></div>
+              <div>
+                <h3 data-i18n="lc.ev.iarna.h">Sărbătorile de iarnă</h3>
+                <p data-i18n="lc.ev.iarna.p">Crăciunul și Anul Nou, pe stil nou și pe stil vechi: colinde, Plugușorul și Sorcova.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+
+      <!-- ===== ASIDE: informații utile, afișate lângă conținutul principal ===== -->
+      <aside class="pagina-lateral" aria-label="Informații utile" data-i18n-aria-label="lat.aria">
+        <section class="caseta" aria-labelledby="lateral-primarie">
+          <h2 id="lateral-primarie" data-i18n="lat.primarie">Primăria Sămășcani</h2>
+          <ul class="lista-contact">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span data-i18n="lat.adresa">s. Sămășcani, r-nul Șoldănești, MD-7233</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> <a href="tel:+37327242236">+373 272 42 236</a></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> <a href="mailto:primaria.samascani@mail.ru">primaria.samascani@mail.ru</a></li>
+          </ul>
+        </section>
+
+        <section class="caseta" aria-labelledby="lateral-admin">
+          <h2 id="lateral-admin" data-i18n="sub.admin">Administratorul site-ului</h2>
+          <p>Chirila Catalin</p>
+          <ul class="lista-contact">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> <a href="mailto:catalinchirila280@gmail.com">catalinchirila280@gmail.com</a></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> <a href="tel:+37368444514">+373 684 44 514</a></li>
+          </ul>
+          <p class="text-slab" data-i18n="lat.greseala">Ai găsit o greșeală sau ai o propunere? <a href="contact.html">Scrie un mesaj</a>.</p>
+        </section>
+      </aside>
+    </div>
+
+    <!-- ===== FEREASTRA MODALĂ cu detalii despre un loc (umplută din script.js, secțiunea 5) ===== -->
+    <dialog class="fereastra" id="fereastra-loc" aria-labelledby="fereastra-loc-titlu">
+      <h2 id="fereastra-loc-titlu" data-i18n="lc.dialog.h">Detalii</h2>
+      <div id="fereastra-loc-continut"></div>
+      <div class="fereastra-butoane">
+        <button class="buton buton-inchide" type="button" data-i18n="com.inchide">Închide</button>
+      </div>
+    </dialog>
+
+  </main>
+
+  <!-- ===== SUBSOL: date despre sat, linkuri și contactul administratorului ===== -->
+  <footer class="subsol">
+    <div class="broderie" aria-hidden="true"></div>
+    <div class="subsol-interior limita">
+      <section aria-labelledby="subsol-sat">
+        <h2 id="subsol-sat" data-i18n="sub.sat">Satul Sămășcani</h2>
+        <p data-i18n="sub.adresa">Raionul Șoldănești, Republica Moldova, MD-7233</p>
+        <p data-i18n="sub.descriere">Site de prezentare a satului: istoric, locuri, tradiții, fotografii și contacte utile.</p>
+      </section>
+
+      <nav aria-labelledby="subsol-pagini">
+        <h2 id="subsol-pagini" data-i18n="sub.pagini">Pagini</h2>
+        <ul>
+          <li><a href="index.html" data-i18n="nav.index">Acasă</a></li>
+          <li><a href="despre-sat.html" data-i18n="nav.despre-sat">Despre sat</a></li>
+          <li><a href="locuri.html" data-i18n="nav.locuri">Locuri și tradiții</a></li>
+          <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
+          <li><a href="despre-site.html" data-i18n="nav.despre-site">Despre site</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="cont.html" data-i18n="nav.cont">Contul meu</a></li>
+        </ul>
+      </nav>
+
+      <section aria-labelledby="subsol-contact">
+        <h2 id="subsol-contact" data-i18n="sub.admin">Administratorul site-ului</h2>
+        <address>
+          <ul class="lista-contact">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> <a href="mailto:catalinchirila280@gmail.com">catalinchirila280@gmail.com</a></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> <a href="tel:+37368444514">+373 684 44 514</a></li>
+          </ul>
+        </address>
+      </section>
+    </div>
+    <p class="subsol-drepturi limita" data-i18n="sub.drepturi">&copy; 2026 Chirila Catalin. Site realizat ca proiect școlar.</p>
+  </footer>
+
+  <!-- Butonul „Înapoi sus”: linkul #top duce la începutul paginii, script.js îl arată după derulare -->
+  <a class="inapoi-sus" href="#top" aria-label="Înapoi sus" data-i18n-aria-label="com.sus">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
+</body>
+</html>
